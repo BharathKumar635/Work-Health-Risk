@@ -1,0 +1,38 @@
+============================================================
+STUDENT DEPRESSION PREDICTION - MODEL TRAINING REPORT
+============================================================
+Best Selected Model : Gradient Boosting
+Selection Reason    : Selected 'Gradient Boosting' because it achieved the highest F1 Score (0.8714).
+5-Fold CV Accuracy  : 0.8459 (±0.0016)
+
+----------------------------------------
+TEST SET PERFORMANCE METRICS
+----------------------------------------
+Accuracy  : 0.8470
+Precision : 0.8579
+Recall    : 0.8853
+F1 Score  : 0.8714
+ROC-AUC   : 0.9195
+
+----------------------------------------
+CLASSIFICATION REPORT
+----------------------------------------
+               precision    recall  f1-score   support
+
+Not Depressed       0.83      0.79      0.81      2313
+    Depressed       0.86      0.89      0.87      3268
+
+     accuracy                           0.85      5581
+    macro avg       0.84      0.84      0.84      5581
+ weighted avg       0.85      0.85      0.85      5581
+
+
+----------------------------------------
+ALL COMPARED MODELS RANKED BY F1
+----------------------------------------
+                    Model  Accuracy  Precision    Recall  F1 Score   ROC-AUC  Training Time (s)  Prediction Time (s)
+0       Gradient Boosting  0.846981   0.857948  0.885251  0.871386  0.919474           7.032794             0.008492
+1     Logistic Regression  0.843576   0.857569  0.878825  0.868067  0.918444           0.442722             0.009213
+2           Random Forest  0.838201   0.846876  0.883415  0.864760  0.912779           5.551729             0.181471
+3           Decision Tree  0.769575   0.802688  0.804162  0.803424  0.762435           0.364267             0.011586
+4  Support Vector Machine  0.760258   0.791189  0.802326  0.796718  0.839439          81.677438             5.456771

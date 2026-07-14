@@ -1,0 +1,80 @@
+============================================================
+STUDENT DEPRESSION DATASET - EXPLORATORY DATA ANALYSIS SUMMARY
+============================================================
+Total Rows: 27901
+Total Columns: 18
+
+----------------------------------------
+COLUMN DATA TYPES
+----------------------------------------
+id                                     | int64
+Gender                                 | object
+Age                                    | float64
+City                                   | object
+Profession                             | object
+Academic Pressure                      | float64
+Work Pressure                          | float64
+CGPA                                   | float64
+Study Satisfaction                     | float64
+Job Satisfaction                       | float64
+Sleep Duration                         | object
+Dietary Habits                         | object
+Degree                                 | object
+Have you ever had suicidal thoughts ?  | object
+Work/Study Hours                       | float64
+Financial Stress                       | float64
+Family History of Mental Illness       | object
+Depression                             | int64
+
+----------------------------------------
+MISSING VALUES ANALYSIS
+----------------------------------------
+                  Missing Count  Percentage (%)
+Financial Stress              3        0.010752
+
+----------------------------------------
+DUPLICATE ROWS ANALYSIS
+----------------------------------------
+Number of duplicate rows: 0
+Duplicate Row Percentage: 0.00%
+
+----------------------------------------
+TARGET VARIABLE DISTRIBUTION (Depression)
+----------------------------------------
+Depressed       | Count: 16336 | Percentage: 58.55%
+No Depression   | Count: 11565 | Percentage: 41.45%
+
+----------------------------------------
+NUMERICAL FEATURES STATISTICAL SUMMARY
+----------------------------------------
+                      count       mean       std   min    25%    50%    75%   max
+Age                 27901.0  25.822300  4.905687  18.0  21.00  25.00  30.00  59.0
+Academic Pressure   27901.0   3.141214  1.381465   0.0   2.00   3.00   4.00   5.0
+Work Pressure       27901.0   0.000430  0.043992   0.0   0.00   0.00   0.00   5.0
+CGPA                27901.0   7.656104  1.470707   0.0   6.29   7.77   8.92  10.0
+Study Satisfaction  27901.0   2.943837  1.361148   0.0   2.00   3.00   4.00   5.0
+Job Satisfaction    27901.0   0.000681  0.044394   0.0   0.00   0.00   0.00   4.0
+Work/Study Hours    27901.0   7.156984  3.707642   0.0   4.00   8.00  10.00  12.0
+Financial Stress    27898.0   3.139867  1.437347   1.0   2.00   3.00   4.00   5.0
+
+----------------------------------------
+CATEGORICAL FEATURES CARDINALITY SUMMARY
+----------------------------------------
+Feature: Gender                         | Unique Categories:   2
+Feature: City                           | Unique Categories:  52
+Feature: Profession                     | Unique Categories:  14
+Feature: Sleep Duration                 | Unique Categories:   5
+Feature: Dietary Habits                 | Unique Categories:   4
+Feature: Degree                         | Unique Categories:  28
+Feature: Have you ever had suicidal thoughts ? | Unique Categories:   2
+Feature: Family History of Mental Illness | Unique Categories:   2
+
+============================================================
+KEY FINDINGS & OUTLIERS
+============================================================
+[INFO] Missing values present. Cleaning will be required.
+[INFO] Outliers detected:
+ - Age: 12 potential outliers detected (outside range 7.50 to 43.50).
+ - Work Pressure: 3 potential outliers detected (outside range 0.00 to 0.00).
+ - CGPA: 9 potential outliers detected (outside range 2.35 to 12.87).
+ - Job Satisfaction: 8 potential outliers detected (outside range 0.00 to 0.00).

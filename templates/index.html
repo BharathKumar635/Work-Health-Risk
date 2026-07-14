@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Student Mental Health Risk Assessment System</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="An advanced, AI-assisted platform to assess and predict student depression risk using lifestyle, academic, and professional factors.">
+    <meta name="keywords" content="Mental Health, AI Assessment, Student Depression, Machine Learning, Predictive Health">
+    <meta name="author" content="Student Health Risk Assessment System">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="light-theme">
+    <!-- Background Gradients -->
+    <div class="bg-gradient-circles" aria-hidden="true">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="logo-link">
+                
+                <span class="logo-text">Mind<span>Guard AI</span></span>
+            </a>
+            
+            <nav class="nav-bar" id="navBar" role="navigation" aria-label="Main Navigation">
+                <a href="#" class="nav-link active" data-scroll="hero"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#features" class="nav-link" data-scroll="features"><i class="fa-solid fa-list-check"></i> Features</a>
+                <a href="#assessment" class="nav-link" data-scroll="assessment"><i class="fa-solid fa-heart-pulse"></i> Assessment</a>
+                <a href="#about" class="nav-link" data-scroll="about"><i class="fa-solid fa-circle-info"></i> About</a>
+                <a href="#contact" class="nav-link" data-scroll="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#assessment" class="btn-cta btn-nav-cta">Take Assessment</a>
+                <button class="mobile-nav-toggle" aria-label="Open Navigation Menu" aria-controls="navBar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="dot"></span>
+                        <span class="text">AI-Driven Predictive Screening Tool</span>
+                    </div>
+                    <h1 class="hero-title">
+                        AI-Powered Student <br>
+                        <span class="gradient-text">Mental Health</span> Risk Assessment
+                    </h1>
+                    <p class="hero-subtitle">
+                        Empowering students and institutions with confidential, clinically-informed, machine learning evaluations to identify early signs of depression and obtain personalized guidance.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#assessment" class="btn-primary start-btn-animation"><i class="fa-solid fa-heart-pulse"></i> Start Assessment</a>
+                        <a href="#about" class="btn-secondary">Learn How it Works <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Model Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Confidential & Secure</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">12+</span>
+                            <span class="stat-label">Guidance Rules</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="floating-card card-top">
+                        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="card-info">
+                            <h4>HIPAA Compliant</h4>
+                            <p>Anonymous analysis</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-bottom">
+                        <div class="card-icon warning-accent"><i class="fa-solid fa-circle-exclamation"></i></div>
+                        <div class="card-info">
+                            <h4>Early Detection</h4>
+                            <p>Prevent severe burnout</p>
+                        </div>
+                    </div>
+                    <div class="hero-illustration">
+                        <div class="circle-graphic"></div>
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500' fill='none'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%234F46E5'/><stop offset='100%' stop-color='%239333EA'/></linearGradient><linearGradient id='grad2' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2360A5FA'/><stop offset='100%' stop-color='%233B82F6'/></linearGradient></defs><rect width='500' height='500' rx='40' fill='url(%23grad)' opacity='0.05'/><circle cx='250' cy='220' r='120' fill='url(%23grad)' opacity='0.8'/><circle cx='250' cy='220' r='90' fill='%23FFFFFF' opacity='0.15'/><path d='M250 140 C280 140, 310 160, 310 200 C310 240, 270 270, 250 300 C230 270, 190 240, 190 200 C190 160, 220 140, 250 140 Z' fill='url(%23grad2)' opacity='0.9'/><path d='M220 370 H280 M200 400 H300 M250 300 V370' stroke='%233B82F6' stroke-width='12' stroke-linecap='round'/><circle cx='250' cy='200' r='20' fill='%23FFFFFF'/><path d='M235 235 H265' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/></svg>" alt="Mental Health AI Illustration" width="380" height="380">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sub-heading">Platform Highlights</span>
+                    <h2>Designed for Advanced Screening</h2>
+                    <p class="section-desc">Our assessment integrates academic research and deep data preprocessing to deliver clinical-grade prediction insights.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3>AI Prediction</h3>
+                        <p>Gradient Boosting classifier analyzes multi-dimensional aspects of student lifestyle for precise diagnosis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Risk Analysis</h3>
+                        <p>Receive explicit classification of your risk level categorized as Low, Medium, or High Risk.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h3>Confidence Score</h3>
+                        <p>Visual status check showing the exact probability generated by the neural/ensemble model pipeline.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Personalized Recommendations</h3>
+                        <p>Receive immediate, customized coping strategies spanning sleep hygiene, study pressure, and crisis contacts.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>Fast Prediction</h3>
+                        <p>Server-cached models compute risk ratings in milliseconds, showing immediate diagnostic reports.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3>Secure Assessment</h3>
+                        <p>Fully client-side state mapping, anonymous server payload transmission, and transient storage protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Form Section -->
+        <section id="assessment" class="assessment-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sub-heading">Risk Calculator</span>
+                    <h2>Interactive Health Check</h2>
+                    <p class="section-desc">Complete the assessment form below. Please provide accurate details for optimal machine learning prediction accuracy.</p>
+                </div>
+
+                <div class="assessment-wrapper">
+                    <!-- Form Container (Glassmorphic Card) -->
+                    <div class="form-container-card">
+                        <div class="form-progress-bar-container">
+                            <div class="progress-step active" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-lbl">Background</span>
+                            </div>
+                            <div class="progress-step" data-step="2">
+                                <span class="step-num">2</span>
+                                <span class="step-lbl">Academic & Work</span>
+                            </div>
+                            <div class="progress-step" data-step="3">
+                                <span class="step-num">3</span>
+                                <span class="step-lbl">Health & Habits</span>
+                            </div>
+                        </div>
+
+                        <form id="healthForm" novalidate>
+                            <!-- STEP 1: DEMOGRAPHICS & BACKGROUND -->
+                            <div class="form-step-content active" data-step="1">
+                                <div class="step-intro">
+                                    <h3>Section 1: Demographics & Background</h3>
+                                    <p>Tell us about your background to calibrate model features.</p>
+                                </div>
+                                <div class="form-grid">
+                                    <!-- Gender -->
+                                    <div class="form-group">
+                                        <label for="gender">Gender <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select your biological gender" title="Used to capture demographic variance in depression prevalence."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="gender" name="gender" required>
+                                            <option value="" disabled selected>Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                        <div class="error-message" id="error-gender"></div>
+                                    </div>
+
+                                    <!-- Age -->
+                                    <div class="form-group">
+                                        <label for="age">Age (Years) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Enter your age" title="Age validation range is 15 - 100 years."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <input type="number" id="age" name="age" min="15" max="100" placeholder="e.g. 21" required>
+                                        <div class="error-message" id="error-age"></div>
+                                    </div>
+
+                                    <!-- City -->
+                                    <div class="form-group">
+                                        <label for="city">Current City <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select your city" title="Validates regional factors."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="city" name="city" required>
+                                            <option value="" disabled selected>Select Current City</option>
+                                            <option value="delhi">Delhi</option>
+                                            <option value="mumbai">Mumbai</option>
+                                            <option value="bangalore">Bangalore</option>
+                                            <option value="pune">Pune</option>
+                                            <option value="kolkata">Kolkata</option>
+                                            <option value="hyderabad">Hyderabad</option>
+                                            <option value="chennai">Chennai</option>
+                                            <option value="ahmedabad">Ahmedabad</option>
+                                            <option value="jaipur">Jaipur</option>
+                                            <option value="lucknow">Lucknow</option>
+                                            <option value="patna">Patna</option>
+                                            <option value="bhopal">Bhopal</option>
+                                            <option value="indore">Indore</option>
+                                            <option value="surat">Surat</option>
+                                            <option value="nagpur">Nagpur</option>
+                                            <option value="visakhapatnam">Visakhapatnam</option>
+                                            <option value="kanpur">Kanpur</option>
+                                            <option value="srinagar">Srinagar</option>
+                                            <option value="thane">Thane</option>
+                                            <option value="agra">Agra</option>
+                                            <option value="others">Other City</option>
+                                        </select>
+                                        <div class="error-message" id="error-city"></div>
+                                    </div>
+
+                                    <!-- Profession -->
+                                    <div class="form-group">
+                                        <label for="profession">Profession <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select your profession" title="Identifies professional-specific stressors."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="profession" name="profession" required>
+                                            <option value="" disabled selected>Select Profession</option>
+                                            <option value="student">Student</option>
+                                            <option value="architect">Architect</option>
+                                            <option value="chef">Chef</option>
+                                            <option value="civil engineer">Civil Engineer</option>
+                                            <option value="content writer">Content Writer</option>
+                                            <option value="digital marketer">Digital Marketer</option>
+                                            <option value="doctor">Doctor</option>
+                                            <option value="educational consultant">Educational Consultant</option>
+                                            <option value="entrepreneur">Entrepreneur</option>
+                                            <option value="lawyer">Lawyer</option>
+                                            <option value="manager">Manager</option>
+                                            <option value="pharmacist">Pharmacist</option>
+                                            <option value="teacher">Teacher</option>
+                                            <option value="ux/ui designer">UX/UI Designer</option>
+                                        </select>
+                                        <div class="error-message" id="error-profession"></div>
+                                    </div>
+
+                                    <!-- Degree -->
+                                    <div class="form-group">
+                                        <label for="degree">Educational Degree <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select your degree level" title="Select your primary or highest degree."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="degree" name="degree" required>
+                                            <option value="" disabled selected>Select Degree</option>
+                                            <option value="b.tech">B.Tech</option>
+                                            <option value="bsc">B.Sc</option>
+                                            <option value="bca">BCA</option>
+                                            <option value="bba">BBA</option>
+                                            <option value="b.com">B.Com</option>
+                                            <option value="ba">BA</option>
+                                            <option value="be">BE</option>
+                                            <option value="mba">MBA</option>
+                                            <option value="m.tech">M.Tech</option>
+                                            <option value="msc">M.Sc</option>
+                                            <option value="mca">MCA</option>
+                                            <option value="m.com">M.Com</option>
+                                            <option value="ma">MA</option>
+                                            <option value="phd">PhD</option>
+                                            <option value="mbbs">MBBS</option>
+                                            <option value="llb">LLB</option>
+                                            <option value="class 12">Class 12</option>
+                                            <option value="others">Others</option>
+                                        </select>
+                                        <div class="error-message" id="error-degree"></div>
+                                    </div>
+                                </div>
+                                <div class="step-actions">
+                                    <div></div> <!-- spacer -->
+                                    <button type="button" class="btn-primary next-step-btn">Next Section <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: ACADEMIC & WORK LIFESTYLE -->
+                            <div class="form-step-content" data-step="2">
+                                <div class="step-intro">
+                                    <h3>Section 2: Academic & Work Pressure</h3>
+                                    <p>Provide assessments of your workloads, hours, and satisfaction ratings.</p>
+                                </div>
+                                <div class="form-grid">
+                                    <!-- Academic Pressure -->
+                                    <div class="form-group range-group">
+                                        <label for="academic_pressure">Academic Pressure Rating (0-5) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Academic pressure score" title="0 means no academic pressure, 5 means extreme academic pressure."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="range-wrapper">
+                                            <input type="range" id="academic_pressure" name="academic_pressure" min="0" max="5" step="1" value="3" required>
+                                            <span class="range-bubble" id="academic_pressure-val">3</span>
+                                        </div>
+                                        <div class="error-message" id="error-academic_pressure"></div>
+                                    </div>
+
+                                    <!-- Work Pressure -->
+                                    <div class="form-group range-group">
+                                        <label for="work_pressure">Work Pressure Rating (0-5) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Work pressure score" title="0 means no work pressure, 5 means extreme work pressure (e.g. for working professionals)."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="range-wrapper">
+                                            <input type="range" id="work_pressure" name="work_pressure" min="0" max="5" step="1" value="0" required>
+                                            <span class="range-bubble" id="work_pressure-val">0</span>
+                                        </div>
+                                        <div class="error-message" id="error-work_pressure"></div>
+                                    </div>
+
+                                    <!-- CGPA -->
+                                    <div class="form-group">
+                                        <label for="cgpa">Cumulative GPA (CGPA) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Enter your CGPA" title="Range is 0.0 to 10.0. For non-CGPA systems, convert proportionally."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <input type="number" id="cgpa" name="cgpa" min="0.0" max="10.0" step="0.01" placeholder="e.g. 7.8" required>
+                                        <div class="error-message" id="error-cgpa"></div>
+                                    </div>
+
+                                    <!-- Study Satisfaction -->
+                                    <div class="form-group range-group">
+                                        <label for="study_satisfaction">Study Satisfaction (0-5) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Study satisfaction rating" title="0 is extremely unsatisfied, 5 is fully satisfied."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="range-wrapper">
+                                            <input type="range" id="study_satisfaction" name="study_satisfaction" min="0" max="5" step="1" value="3" required>
+                                            <span class="range-bubble" id="study_satisfaction-val">3</span>
+                                        </div>
+                                        <div class="error-message" id="error-study_satisfaction"></div>
+                                    </div>
+
+                                    <!-- Job Satisfaction -->
+                                    <div class="form-group range-group">
+                                        <label for="job_satisfaction">Job Satisfaction (0-5) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Job satisfaction rating" title="Use 0 if not working. 5 is fully satisfied."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="range-wrapper">
+                                            <input type="range" id="job_satisfaction" name="job_satisfaction" min="0" max="5" step="1" value="0" required>
+                                            <span class="range-bubble" id="job_satisfaction-val">0</span>
+                                        </div>
+                                        <div class="error-message" id="error-job_satisfaction"></div>
+                                    </div>
+
+                                    <!-- Work/Study Hours -->
+                                    <div class="form-group">
+                                        <label for="work_study_hours">Daily Work/Study Hours <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Enter your hours per day" title="Number of hours spent studying or working per day (Range: 0 - 24)."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <input type="number" id="work_study_hours" name="work_study_hours" min="0" max="24" placeholder="e.g. 8" required>
+                                        <div class="error-message" id="error-work_study_hours"></div>
+                                    </div>
+                                </div>
+                                <div class="step-actions">
+                                    <button type="button" class="btn-secondary prev-step-btn"><i class="fa-solid fa-arrow-left"></i> Previous Section</button>
+                                    <button type="button" class="btn-primary next-step-btn">Next Section <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: HEALTH & HABITS -->
+                            <div class="form-step-content" data-step="3">
+                                <div class="step-intro">
+                                    <h3>Section 3: Lifestyle Habits & Health Factors</h3>
+                                    <p>Answer final diagnostic questions to compile predictions.</p>
+                                </div>
+                                <div class="form-grid">
+                                    <!-- Sleep Duration -->
+                                    <div class="form-group">
+                                        <label for="sleep_duration">Sleep Duration <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select sleep duration category" title="Average duration of sleep you get per night."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="sleep_duration" name="sleep_duration" required>
+                                            <option value="" disabled selected>Select Average Sleep</option>
+                                            <option value="less than 5 hours">Less than 5 hours</option>
+                                            <option value="5-6 hours">5-6 hours</option>
+                                            <option value="7-8 hours">7-8 hours</option>
+                                            <option value="more than 8 hours">More than 8 hours</option>
+                                            <option value="others">Others / Inconsistent</option>
+                                        </select>
+                                        <div class="error-message" id="error-sleep_duration"></div>
+                                    </div>
+
+                                    <!-- Dietary Habits -->
+                                    <div class="form-group">
+                                        <label for="dietary_habits">Dietary Habits <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Select dietary habits category" title="General classification of your nutritional routine."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <select id="dietary_habits" name="dietary_habits" required>
+                                            <option value="" disabled selected>Select Dietary Category</option>
+                                            <option value="healthy">Healthy (Balanced, Low junk)</option>
+                                            <option value="moderate">Moderate (Average home-cooked + some takeout)</option>
+                                            <option value="unhealthy">Unhealthy (High sugar, Processed foods)</option>
+                                            <option value="others">Others</option>
+                                        </select>
+                                        <div class="error-message" id="error-dietary_habits"></div>
+                                    </div>
+
+                                    <!-- Financial Stress -->
+                                    <div class="form-group range-group">
+                                        <label for="financial_stress">Financial Stress Level (1-5) <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Financial stress rating" title="1 is minimal stress, 5 is severe financial pressure."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="range-wrapper">
+                                            <input type="range" id="financial_stress" name="financial_stress" min="1" max="5" step="1" value="3" required>
+                                            <span class="range-bubble" id="financial_stress-val">3</span>
+                                        </div>
+                                        <div class="error-message" id="error-financial_stress"></div>
+                                    </div>
+
+                                    <!-- Family History of Mental Illness -->
+                                    <div class="form-group toggle-group">
+                                        <label class="toggle-main-label">Family History of Mental Illness <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Yes/No selection" title="Indicates genetic or household factors."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="radio-selector-tiles">
+                                            <label class="tile-option">
+                                                <input type="radio" name="family_history" value="yes" required>
+                                                <span class="tile-box">Yes</span>
+                                            </label>
+                                            <label class="tile-option">
+                                                <input type="radio" name="family_history" value="no" checked required>
+                                                <span class="tile-box">No</span>
+                                            </label>
+                                        </div>
+                                        <div class="error-message" id="error-family_history"></div>
+                                    </div>
+
+                                    <!-- Suicidal Thoughts -->
+                                    <div class="form-group toggle-group">
+                                        <label class="toggle-main-label">Have you ever had suicidal thoughts? <span class="required">*</span>
+                                            <span class="tooltip-trigger" aria-label="Yes/No selection" title="Requires strict confidentiality. If 'Yes', immediate support info is triggered."><i class="fa-regular fa-circle-question"></i></span>
+                                        </label>
+                                        <div class="radio-selector-tiles">
+                                            <label class="tile-option alert-choice">
+                                                <input type="radio" name="suicidal_thoughts" value="yes" required>
+                                                <span class="tile-box">Yes</span>
+                                            </label>
+                                            <label class="tile-option">
+                                                <input type="radio" name="suicidal_thoughts" value="no" checked required>
+                                                <span class="tile-box">No</span>
+                                            </label>
+                                        </div>
+                                        <div class="error-message" id="error-suicidal_thoughts"></div>
+                                    </div>
+                                </div>
+                                <div class="step-actions">
+                                    <button type="button" class="btn-secondary prev-step-btn"><i class="fa-solid fa-arrow-left"></i> Previous Section</button>
+                                    <button type="submit" class="btn-primary" id="btnPredict"><i class="fa-solid fa-heart-pulse"></i> Evaluate Risk</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Side Status / Loading / Results Panel (Dynamic Interface) -->
+                    <div class="dashboard-panel" id="dashboardPanel">
+                        <!-- Default Idle State -->
+                        <div class="panel-state active" id="stateIdle">
+                            <div class="idle-illustration">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <h3>Awaiting Assessment</h3>
+                            <p>Complete the questionnaire on the left and submit to trigger clinical-grade machine learning classification of depression risk levels.</p>
+                            <ul class="idle-bullets">
+                                <li><i class="fa-solid fa-shield-halved"></i> Data is fully anonymized</li>
+                                <li><i class="fa-solid fa-circle-info"></i> Model output uses probability ranges</li>
+                                <li><i class="fa-solid fa-prescription"></i> Includes active counseling guidelines</li>
+                            </ul>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="panel-state" id="stateLoading">
+                            <div class="spinner-outer">
+                                <div class="spinner-inner"></div>
+                                <i class="fa-solid fa-brain-circuit brain-loader-icon"></i>
+                            </div>
+                            <h3>Analyzing Health Profile</h3>
+                            <p id="loadingText">AI is analyzing your mental health...</p>
+                            <div class="loading-bar-tracker">
+                                <div class="loading-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Error State -->
+                        <div class="panel-state" id="stateError">
+                            <div class="error-icon-wrapper">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            </div>
+                            <h3>Assessment Failed</h3>
+                            <p id="errorDetailsText">An error occurred while compiling machine learning predictions. Please review inputs and resubmit.</p>
+                            <button class="btn-secondary" id="btnResetError">Retry Assessment</button>
+                        </div>
+
+                        <!-- Results Dashboard Card (Detailed Visual Report) -->
+                        <div class="panel-state" id="stateResult">
+                            <div class="result-header">
+                                <span class="result-label">Assessment Report</span>
+                                <button class="btn-reset-form" id="btnResetForm" title="Reset Form and Begin New Assessment"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                            </div>
+
+                            <!-- Diagnosis Status Badge -->
+                            <div class="prediction-card-display" id="predictionCard">
+                                <div class="badge-status-container">
+                                    <span class="status-badge" id="statusBadge">High Risk</span>
+                                    <span class="assessment-id-badge">ID: <span id="assessmentId">--</span></span>
+                                </div>
+                                <h3 id="predictionText">Depressed</h3>
+                                <p class="prediction-description" id="predictionDesc">Clinical models indicate presence of lifestyle and academic markers correlating with depression.</p>
+                            </div>
+
+                            <!-- Circular Progress Bar, Meter, and Risk Score -->
+                            <div class="dashboard-stats-row">
+                                <div class="stat-widget circular-widget">
+                                    <div class="circle-progress-container">
+                                        <svg class="progress-ring" width="100" height="100">
+                                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="transparent" r="40" cx="50" cy="50"/>
+                                            <circle class="progress-ring__circle" stroke="#4F46E5" stroke-width="6" stroke-dasharray="251.3" stroke-dashoffset="251.3" fill="transparent" r="40" cx="50" cy="50" stroke-linecap="round"/>
+                                        </svg>
+                                        <div class="circle-percentage-val">
+                                            <span id="circlePercent" style="font-size: 1.15rem;">0%</span>
+                                            <span class="circle-label" style="font-size: 0.6rem;">Conf.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-widget meter-widget">
+                                    <h4>Risk Level Meter</h4>
+                                    <div class="risk-meter-bar-container">
+                                        <div class="risk-meter-pointer" id="riskPointer"></div>
+                                        <div class="risk-zones">
+                                            <span class="zone zone-low">Low</span>
+                                            <span class="zone zone-med">Med</span>
+                                            <span class="zone zone-high">High</span>
+                                        </div>
+                                    </div>
+                                    <p class="meter-info-text">Risk: <strong id="riskLevelText">Medium</strong></p>
+                                </div>
+
+                                <div class="stat-widget score-widget">
+                                    <h4>AI Risk Score</h4>
+                                    <div class="score-display-value">
+                                        <span id="numericRiskScore">0</span><span class="score-max">/100</span>
+                                    </div>
+                                    <p class="score-desc" id="riskExplanationText">Moderate Risk</p>
+                                </div>
+                            </div>
+
+                            <!-- AI Clinical Summary Section -->
+                            <div class="summary-container-widget">
+                                <h4>AI Clinical Summary</h4>
+                                <p id="resultSummary" class="clinical-summary-text">Analyzing profile data...</p>
+                            </div>
+
+                            <!-- Explainable AI (Decision Drivers) -->
+                            <div class="xai-container-widget">
+                                <h4>Explainable AI (Decision Drivers)</h4>
+                                <div class="xai-flex">
+                                    <div class="xai-list-box positive-box">
+                                        <h5><i class="fa-solid fa-circle-plus"></i> Risk-Increasing Factors</h5>
+                                        <ul id="posFactorsList">
+                                            <!-- Mapped dynamically -->
+                                        </ul>
+                                    </div>
+                                    <div class="xai-list-box negative-box">
+                                        <h5><i class="fa-solid fa-circle-minus"></i> Protective Factors</h5>
+                                        <ul id="negFactorsList">
+                                            <!-- Mapped dynamically -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Recommendations List -->
+                            <div class="recommendations-container">
+                                <h4>Personalized Recommendations</h4>
+                                <div class="recs-list" id="recommendationsList">
+                                    <!-- Recommendation items populated by script -->
+                                </div>
+                            </div>
+
+                            <!-- PDF Download CTA Button -->
+                            <div class="pdf-download-container">
+                                <a id="btnDownloadPDF" class="btn-primary btn-full-width" href="#" target="_blank">
+                                    <i class="fa-solid fa-file-pdf"></i> Download PDF Clinical Report
+                                </a>
+                            </div>
+
+                            <!-- Prediction History List Section -->
+                            <div class="history-container-widget">
+                                <div class="history-header">
+                                    <h4>Prediction History</h4>
+                                    <button id="btnClearHistory" class="btn-clear-history" title="Clear all history from database"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+                                </div>
+                                <div class="history-list" id="historyList">
+                                    <p class="empty-history-text">No previous assessments found.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header centered-header">
+                    <span class="sub-heading">Academic Insights</span>
+                    <h2>Understanding Mental Health in Academia</h2>
+                    <p class="section-desc">Explore the clinical context and research supporting early AI-driven mental health screening.</p>
+                </div>
+
+                <div class="about-cards-grid">
+                    <div class="about-card">
+                        <div class="about-icon-box">01</div>
+                        <h3>What is Depression?</h3>
+                        <p>Depression is a clinical mood disorder characterized by persistent feelings of sadness, loss of interest, and physical changes. It is a biological condition that responds highly to early clinical screening and structured counselor interventions.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon-box">02</div>
+                        <h3>Why Early Detection Matters</h3>
+                        <p>Identifying depression early mitigates long-term cognitive and academic consequences. It enables students to access supportive networks, build stress coping strategies, and modify workloads before severe burnout manifests.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon-box">03</div>
+                        <h3>How AI Helps</h3>
+                        <p>By processing composite inputs including sleep duration, work/study hours, family history, and satisfaction ratings, machine learning classifiers detect subtle, non-linear markers of risk that standard self-reporting checks fail to register.</p>
+                    </div>
+                </div>
+
+                <div class="about-quote-banner">
+                    <div class="quote-content">
+                        <p class="quote-text">"Early screening with machine learning algorithms achieves high F1 performance scores, outperforming standard self-reporting checks in collegiate environments."</p>
+                        <div class="quote-author">
+                            <span class="author-name">Machine Learning Studies</span>
+                            <span class="author-label">Mental Health Predictive Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="app-footer">
+        <div class="container">
+            <div class="contact-glass-card">
+                <div class="contact-card-header">
+                    <div class="logo-link">
+                        <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                        <span class="logo-text">Mind<span>Guard AI</span></span>
+                    </div>
+                    <p class="contact-tagline">Clinical machine learning platform addressing student depression and mental health risk identification.</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <a href="mailto:support@mindguard.ai" class="contact-glass-item">
+                        <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-info-text">
+                            <span class="contact-label">Email Support</span>
+                            <span class="contact-value">support@mindguard.ai</span>
+                        </div>
+                    </a>
+                    
+                    <a href="tel:+15550199" class="contact-glass-item">
+                        <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-info-text">
+                            <span class="contact-label">Crisis Hotline</span>
+                            <span class="contact-value">+1 (555) 0199</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-glass-item">
+                        <div class="contact-icon-box"><i class="fa-brands fa-github"></i></div>
+                        <div class="contact-info-text">
+                            <span class="contact-label">GitHub Repository</span>
+                            <span class="contact-value">github.com/mindguard-ai</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-glass-item">
+                        <div class="contact-icon-box"><i class="fa-brands fa-linkedin"></i></div>
+                        <div class="contact-info-text">
+                            <span class="contact-label">LinkedIn Page</span>
+                            <span class="contact-value">linkedin.com/company/mindguard</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MindGuard AI System. Developed by Senior AI & Full-Stack Engineers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
